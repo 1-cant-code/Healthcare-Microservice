@@ -1,18 +1,47 @@
 server:
-  port: 4004 # Gateway listens on port 4004
+  port: 4004
+
+auth:
+  service:
+    url: http://auth-service:4005
 
 spring:
   cloud:
     gateway:
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "${AUTH_UI_ORIGIN}"
+              - "${APPOINTMENT_UI_ORIGIN}"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            allowCredentials: false
+
       routes:
+        #1 Auth Service
         - id: auth-service-route
           uri: http://host.docker.internal:4005
           predicates:
             - Path=/auth/**
           filters:
             - StripPrefix=1
+        # Auth API Docs
+        - id: api-docs-auth-route
+          uri: http:/host.docker.internal:4005
+          predicates:
+            - Path=/api-docs/auth
+          filters:
+            - RewritePath=/api-docs/auth,/v3/api-docs
 
-        # Route for /api/patients/** to patient-service
+        #2 Patient Service
         - id: patient-service-route
           uri: http://host.docker.internal:4000
           predicates:
@@ -21,7 +50,7 @@ spring:
             - StripPrefix=1
             - JwtValidation
 
-        # Route for /api/docs/patients to patient-service /v3/api-docs
+        # Patient API Docs
         - id: api-docs-patient-route
           uri: http://host.docker.internal:4000
           predicates:
@@ -29,9 +58,11 @@ spring:
           filters:
             - RewritePath=/api-docs/patients,/v3/api-docs
 
-        - id: api-docs-auth-route
-          uri: http:/host.docker.internal:4005
+        #3 Appointment Service
+        - id: appointment-service
+          uri: http://host.docker.internal:4006
           predicates:
-            - Path=/api-docs/auth
+            - Path=/api/appointments/**
           filters:
-            - RewritePath=/api-docs/auth,/v3/api-docs
+            - StripPrefix=1
+            - JwtValidation
