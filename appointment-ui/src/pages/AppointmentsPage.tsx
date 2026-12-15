@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { appointmentApi } from "../api/appointmentApi";
 import type { Appointment } from "../types/appointment";
+import AuthStatus from "../components/AuthStatus";
 
 function AppointmentsPage() {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
@@ -24,21 +25,21 @@ function AppointmentsPage() {
     loadAppointments();
   }, []);
 
-  if (loading) {
-    return <p>Loading appointments...</p>;
-  }
-
-  if (error) {
-    return <p>{error}</p>;
-  }
-
   return (
     <div>
+      <AuthStatus />
+
       <h1>Appointments</h1>
 
-      {appointments.length === 0 ? (
+      {loading && <p>Loading appointments...</p>}
+
+      {error && <p>{error}</p>}
+
+      {!loading && !error && appointments.length === 0 && (
         <p>No appointments found.</p>
-      ) : (
+      )}
+
+      {!loading && !error && appointments.length > 0 && (
         <table>
           <thead>
             <tr>
