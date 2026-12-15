@@ -7,6 +7,11 @@ auth:
     url: ${AUTH_SERVICE_URL:http://auth-service:4005}
 
 spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${AUTH_SERVICE_URL:http://auth-service:4005}
   cloud:
     gateway:
       globalcors:
@@ -50,7 +55,6 @@ spring:
             - Path=/api/patients/**
           filters:
             - StripPrefix=1
-            - JwtValidation
 
         # Patient API Docs
         - id: api-docs-patient-route
@@ -62,9 +66,8 @@ spring:
 
         # 3. Appointment Service
         - id: appointment-service-route
-          uri: ${APPOINTMENT_SERVICE_URL:http://appointment-service:4006}
+          uri: ${APPOINTMENT_SERVICE_URL:http://appointment-service:4003}
           predicates:
             - Path=/api/appointments/**
           filters:
             - StripPrefix=1
-            - JwtValidation

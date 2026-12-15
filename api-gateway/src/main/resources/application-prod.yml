@@ -6,6 +6,11 @@ auth:
     url: http://auth-service:4005
 
 spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://host.docker.internal:4005
   cloud:
     gateway:
       globalcors:
@@ -48,7 +53,6 @@ spring:
             - Path=/api/patients/**
           filters:
             - StripPrefix=1
-            - JwtValidation
 
         # Patient API Docs
         - id: api-docs-patient-route
@@ -60,9 +64,8 @@ spring:
 
         #3 Appointment Service
         - id: appointment-service
-          uri: http://host.docker.internal:4006
+          uri: http://host.docker.internal:4003
           predicates:
             - Path=/api/appointments/**
           filters:
             - StripPrefix=1
-            - JwtValidation

@@ -2,57 +2,62 @@ package com.pm.authservice.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
 import java.util.UUID;
 
 @Entity
-@Table(name="users")
+@Table(name = "users")
 public class User {
-  @Id
-  @GeneratedValue(strategy = GenerationType.AUTO)
-  private UUID id;
 
-  @Column(unique = true, nullable = false)
-  private String email;
+	@Id
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	private UUID id;
 
-  @Column(nullable = false)
-  private String password;
+	@Column(unique = true, nullable = false)
+	private String email;
 
-  @Column(nullable = false)
-  private String role;
+	@Column(nullable = false)
+	private String password;
 
-  public UUID getId() {
-    return id;
-  }
+	@Enumerated(EnumType.STRING)
+	@Column(nullable = false)
+	private Role role;
 
-  public void setId(UUID id) {
-    this.id = id;
-  }
+	public UUID getId() {
+		return id;
+	}
 
-  public String getEmail() {
-    return email;
-  }
+	public void setId(UUID id) {
+		this.id = id;
+	}
 
-  public void setEmail(String email) {
-    this.email = email;
-  }
+	public String getEmail() {
+		return email;
+	}
 
-  public String getPassword() {
-    return password;
-  }
+	public void setEmail(String email) {
+		this.email = email;
+	}
 
-  public void setPassword(String password) {
-    this.password = password;
-  }
+	public String getPassword() {
+		return password;
+	}
 
-  public String getRole() {
-    return role;
-  }
+	public void setPassword(String password) {
+		this.password = password;
+	}
 
-  public void setRole(String role) {
-    this.role = role;
-  }
+	public Role getRole() {
+		return role;
+	}
+
+	public void setRole(Role role) {
+		this.role = role;
+	}
 }

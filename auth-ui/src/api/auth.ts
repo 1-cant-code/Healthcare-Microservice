@@ -10,9 +10,7 @@ export interface LoginResponse {
   token: string;
 }
 
-export async function login(
-  credentials: LoginRequest
-): Promise<LoginResponse> {
+export async function login(credentials: LoginRequest): Promise<LoginResponse> {
   const response = await fetch(`${API_URL}/auth/login`, {
     method: "POST",
     headers: {
